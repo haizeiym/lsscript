@@ -122,7 +122,7 @@ export class BaseComponent extends Component {
         Btn.setTargetBtnCallback(this, callback);
     }
 
-    public getCountFn(count: number, setEndCall?: () => void): NCountFn {
+    public _getCountFn(count: number, setEndCall?: () => void): NCountFn {
         const countFn = new NCountFn(count);
         countFn.setEndCall(setEndCall);
         if (!this._countFns) this._countFns = [];
