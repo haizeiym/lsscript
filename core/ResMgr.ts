@@ -42,7 +42,7 @@ export namespace ResLoad {
     const parseArgs = <T extends Asset>(
         args: string | ResArgs | ResArgsT<T> | ResArgsProgress<T> | BundleArgs,
         resName?: string,
-        isUseCache: boolean = false,
+        isUseCache: boolean = true,
         version: string | null = null,
         resType?: new (...args: any[]) => T,
         onProgress?: (finish: number, total: number, item?: AssetManager.RequestItem) => void
@@ -52,7 +52,7 @@ export namespace ResLoad {
             return {
                 bName: r.bName as string,
                 resName: r.resName as string,
-                isUseCache: (r.isUseCache ?? false) as boolean,
+                isUseCache: (r.isUseCache ?? true) as boolean,
                 version: (r.version ?? null) as string | null,
                 isUseRemote: (r.isUseRemote ?? true) as boolean,
                 resType: r.resType as new (...args: any[]) => T,
@@ -149,7 +149,7 @@ export namespace ResLoad {
         args: string | ResArgsT<T>,
         resName?: string,
         resType?: new (...args: any[]) => T,
-        isUseCache: boolean = false,
+        isUseCache: boolean = true,
         version: string | null = null
     ): Promise<T> => {
         const p = parseArgs(args, resName, isUseCache, version, resType);
@@ -183,7 +183,7 @@ export namespace ResLoad {
         args: string | ResArgsT<T>,
         resName?: string,
         onProgress?: (finish: number, total: number, item?: AssetManager.RequestItem) => void,
-        isUseCache: boolean = false,
+        isUseCache: boolean = true,
         version: string | null = null
     ): Promise<T[]> => {
         const p = parseArgs(args, resName, isUseCache, version, undefined, onProgress);
@@ -237,7 +237,7 @@ export namespace ResLoad {
         args: string | ResArgsProgress<T>,
         resName?: string,
         resType?: new (...args: any[]) => T,
-        isUseCache: boolean = false,
+        isUseCache: boolean = true,
         onProgress?: (finish: number, total: number, item?: AssetManager.RequestItem) => void,
         version: string | null = null
     ): Promise<T[]> => {
@@ -339,7 +339,7 @@ export namespace ResLoad {
         return (
             args: string | ResArgs,
             resName?: string,
-            isUseCache = false,
+            isUseCache = true,
             version: string | null = null
         ): Promise<T> => {
             const p = parseArgs(args, resName, isUseCache, version);

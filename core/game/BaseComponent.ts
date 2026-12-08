@@ -239,12 +239,12 @@ export class BaseComponent extends Component {
 
     protected _start() {}
 
-    public static async asyncCreate(
+    public static async asyncCreate<T extends BaseComponent>(
         BName: string,
         PPath: string,
         args: any,
         mData?: any
-    ): Promise<BaseComponent | null> {
+    ): Promise<T | null> {
         const prefab = await ResLoad.prefab(BName, PPath);
         if (args instanceof Node) {
             if (!args.isValid) {
@@ -265,7 +265,7 @@ export class BaseComponent extends Component {
             }
         }
 
-        const component = instantiate(prefab).getComponent(BaseComponent);
+        const component = instantiate(prefab).getComponent(BaseComponent) as T;
         if (mData) {
             component.MData = Object.assign(Object.create(null), component.MData, mData);
         }

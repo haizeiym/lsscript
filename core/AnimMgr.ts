@@ -13,6 +13,13 @@ export namespace AnimSp {
         endCallBack?: (spSkeleton?: sp.Skeleton) => void;
     };
 
+    type ConsecutiveOpt = {
+        animName: string;
+        loopcount?: number;
+        timeScale?: number;
+        premultipliedAlpha?: boolean;
+    };
+
     const isValid = (spSkeleton: sp.Skeleton): boolean => {
         let isValid = spSkeleton && spSkeleton.isValid;
         if (!isValid) console.warn("spSkeleton不可以用");
@@ -98,6 +105,37 @@ export namespace AnimSp {
             });
         }
         return fAnimation;
+    };
+
+    export const playSeq = (
+        skeleton: sp.Skeleton | Node,
+        opts: ConsecutiveOpt[],
+        endCallBack?: (spSkeleton?: sp.Skeleton) => void
+    ): void => {
+        let index = 0;
+        const playNext = (spSkeleton?: sp.Skeleton) => {
+            const opt = opts[index++];
+            if (!opt) {
+                endCallBack?.(spSkeleton);
+                return;
+            }
+            const loopcount = opt.loopcount ?? 1;
+            if (!(loopcount > 0)) {
+                console.warn("loopcount不能为0", opt.animName);
+                playNext(spSkeleton);
+                return;
+            }
+            play({
+                skeleton,
+                loopcount,
+                animName: opt.animName,
+                timeScale: opt.timeScale,
+                premultipliedAlpha: opt.premultipliedAlpha ?? false,
+                isNullData: false,
+                endCallBack: playNext
+            });
+        };
+        playNext();
     };
 
     export const cSpData = (
@@ -221,8 +259,17 @@ export namespace AnimFa {
             return;
         }
 
-        const { frames, loopcount, startFrameIndex, isReverse, curCount, allCount, endCallBack, oneEndCallBack, frameCallBack } =
-            state;
+        const {
+            frames,
+            loopcount,
+            startFrameIndex,
+            isReverse,
+            curCount,
+            allCount,
+            endCallBack,
+            oneEndCallBack,
+            frameCallBack
+        } = state;
 
         state.curCount = isReverse ? curCount - 1 : curCount + 1;
         const isCycleEnd = isReverse ? state.curCount < 0 : state.curCount >= allCount;
