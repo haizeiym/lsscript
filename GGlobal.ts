@@ -1,8 +1,6 @@
-import { AudioClip, Button, Node, ResolutionPolicy, Size, Widget, gfx, screen, view } from "cc";
+import { AudioClip, ResolutionPolicy, Size, gfx, screen, view } from "cc";
 import { lsGameData } from "./LSGameData";
 import { GAudio } from "./core/game/GAudio";
-import { LangLabel } from "./core/game/lang/LangLabel";
-import { LangSprite } from "./core/game/lang/LangSprite";
 
 export namespace GG {
     const urlAlphabet = "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict";
@@ -143,122 +141,6 @@ export namespace GG {
             this.syncIsStopAudio();
             this.syncIsStopBgm();
             this.syncIsStopEffect();
-        }
-
-        /**
-         * 手动添加多语言图片,有LangSprite操作要在方法之后
-         * @param nodes 节点数组
-         * @param bundleName 资源包名称
-         * @param langPath 语言路径
-         */
-        static langsAdd(nodes: Node[], bundleName: string, langPath: string = "lang") {
-            for (const node of nodes) {
-                LangSprite.add(node, bundleName, langPath);
-            }
-        }
-
-        /**
-         * 按钮多语言设置
-         * @param node //按钮多语言图片节点
-         * @param btn  //按钮
-         * @param suffix //后缀
-         */
-        static langBtnStateSpr(node: Node, btn: Button, suffix: string = "un", suffixDis: string = "dis") {
-            node.getComponent(LangSprite)?.setBtnStateSpr(btn, suffix, suffixDis);
-        }
-
-        /**
-         * 多语言图片设置
-         * @param node 节点
-         * @param key 多语言key
-         * @param langPath 多语言路径
-         */
-        static changiLangKey(node: Node, key: string, langPath: string = null) {
-            let ls = node.getComponent(LangSprite);
-            if (ls) {
-                ls.changeUrl(key, langPath);
-            }
-        }
-
-        /**
-         * 多语言图片设置
-         * @param node 节点
-         * @param key 多语言key
-         * @param useInit 是否使用初始化key
-         */
-
-        static changiLangBk(args: {
-            node: Node;
-            bundleName: string;
-            langKey?: string;
-            isAddLangSprite?: boolean;
-            extraLangKey?: string;
-            langPath?: string;
-        }) {
-            let ls = args.node.getComponent(LangSprite);
-            if (!ls) {
-                if (args.isAddLangSprite ?? false) {
-                    ls = args.node.addComponent(LangSprite);
-                } else {
-                    return;
-                }
-            }
-            const langKey = args.extraLangKey ? `${args.extraLangKey}_${ls.langKey}` : (args.langKey ?? ls.langKey);
-            ls.setBk(args.bundleName, langKey, args.langPath ?? "lang");
-        }
-
-        /**
-         * 多语言文字设置
-         * @param node 节点
-         * @param key 多语言key
-         */
-        static changtLangKey(node: Node, key: string, option: any = null) {
-            let ls = node.getComponent(LangLabel);
-            if (ls) {
-                ls.langOption = option;
-                ls.langKey = key;
-            }
-        }
-
-        /**
-         * 添加Widget组件(项目切换分辨率时会自动改变尺寸，手动添加)
-         * @param node 节点
-         * @param dis 对齐方式
-         */
-        public static addWidget(
-            node: Node,
-            dis?: {
-                top?: number;
-                left?: number;
-                right?: number;
-                bottom?: number;
-                isAlignBottom?: boolean;
-                isAlignLeft?: boolean;
-                isAlignRight?: boolean;
-                isAlignTop?: boolean;
-            }
-        ): void {
-            let widget = node.getComponent(Widget);
-            if (!widget) {
-                widget = node.addComponent(Widget);
-            }
-            widget.alignMode = Widget.AlignMode.ON_WINDOW_RESIZE;
-            widget.isAlignBottom = dis?.isAlignBottom ?? true;
-            widget.isAlignLeft = dis?.isAlignLeft ?? true;
-            widget.isAlignRight = dis?.isAlignRight ?? true;
-            widget.isAlignTop = dis?.isAlignTop ?? true;
-            widget.top = dis?.top ?? 0;
-            widget.left = dis?.left ?? 0;
-            widget.right = dis?.right ?? 0;
-            widget.bottom = dis?.bottom ?? 0;
-        }
-
-        public static get sx(): number {
-            return view.getVisibleSize().width / view.getDesignResolutionSize().width;
-        }
-
-        public static get sy(): number {
-            return view.getVisibleSize().height / view.getDesignResolutionSize().height;
         }
     }
 
