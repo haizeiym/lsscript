@@ -93,6 +93,23 @@ export class LangSprite extends Component {
         return this._initLangKey;
     }
 
+    @property({
+        displayName: "刷新信息",
+        visible() {
+            return EDITOR;
+        }
+    })
+    public get refreshPath(): boolean {
+        return false;
+    }
+
+    public set refreshPath(value: boolean) {
+        if (!value) return;
+        const name = this.node?.name || "";
+        this._langKey = name.startsWith("Langi") ? name.substring(5) : name;
+        this._autoUpdateBundleAndLangPath();
+    }
+
     private _sprite: Sprite = null;
     private _btn: Button = null;
     private _lastSpriteFrame: SpriteFrame = null;
